@@ -107,3 +107,11 @@ Na versão 3D, usar câmera ortográfica, seleção por objeto, níveis de detal
 ## Estado da entrega
 
 O protótipo segue em HTML e JavaScript com SVG isométrico. A migração para TypeScript e Babylon.js permanece planejada. Multiplayer, contas, temporadas e banco de dados ainda não estão implementados.
+
+## Interface e personagem
+
+A interface usa tons de carvão, papel envelhecido e âmbar, bordas discretas e tipografia editorial inspirada em arquivos urbanos.
+
+Na primeira abertura, o jogador cria uma ficha com nome ou apelido, tom de pele, cabelo, vestuário e origem. O retrato vetorial muda durante a edição. A ficha pode ser alterada pelo botão no cabeçalho e fica salva no navegador. A origem é narrativa e não modifica os recursos iniciais.
+
+A criação de personagem é local. Contas e sincronização entre dispositivos permanecem planejadas.
