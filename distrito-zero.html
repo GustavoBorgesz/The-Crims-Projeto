@@ -2,8 +2,40 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Distrito Zero</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#121619;color:#e8edf5;font:15px system-ui,sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:not-allowed}header{border-bottom:1px solid #303947;background:#1b2227;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;letter-spacing:2px;font-size:22px}.brand b{color:#6ee7c1}.stats{display:flex;gap:22px;flex-wrap:wrap}.stat small,.muted{color:#9baabd}.stat strong{display:block;font-size:19px}main{max-width:1280px;margin:auto;padding:24px 5% 40px}h1{font-size:clamp(28px,4vw,46px);margin:4px 0 8px;letter-spacing:-1.5px}h2{font-size:20px;margin:0 0 14px}.eyebrow{color:#6ee7c1;font-size:11px;font-weight:750;letter-spacing:2px}.hero{background:#202a31;border:1px solid #344657;border-radius:18px;overflow:hidden;position:relative;margin:20px 0}.hero svg{display:block;width:100%;height:clamp(210px,32vw,390px)}.caption{padding:12px 18px;display:flex;justify-content:space-between;gap:10px;background:#1a2533;color:#b9c8d9}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:18px}.panel{background:#1c2226;border:1px solid #303b4a;border-radius:15px;padding:18px;margin-bottom:16px}.tabs{display:flex;gap:7px;margin-bottom:16px}.tabs button,.secondary{border:1px solid #39485a;background:#202c3b;border-radius:9px;padding:9px 14px}.tabs .active{background:#6ee7c1;color:#10251f;border-color:#6ee7c1;font-weight:700}.card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid #303b4a}.card h3{margin:0 0 5px;font-size:16px}.card p{margin:0;color:#a9b7c8;font-size:13px;line-height:1.5}.primary{border:0;background:#6ee7c1;color:#10251f;border-radius:9px;padding:10px 15px;font-weight:750;white-space:nowrap}.track{height:8px;background:#303b4a;border-radius:9px;overflow:hidden;margin:9px 0 15px}.fill{height:100%;background:#6ee7c1;border-radius:9px}.log{padding:9px 0;border-top:1px solid #303b4a;font-size:13px;color:#c4d0de;line-height:1.5}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#91a0b2;font-size:12px}#notice{min-height:20px;color:#6ee7c1;font-size:13px;margin:8px 0}button:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:720px){.layout{grid-template-columns:1fr}.stats{gap:14px}.card{align-items:flex-start}.caption{font-size:12px}main{padding-top:16px}}
-.maptools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 16px}.maptools .secondary{padding:7px 10px}.lot{cursor:pointer;pointer-events:all}.lot:hover,.lot:focus{stroke:#c4ffe9;stroke-width:3;fill:#6ee7c1;fill-opacity:.3;outline:none}#property{margin-bottom:18px}.hero svg{touch-action:manipulation}</style></head><body>
-<header><div class="brand">DISTRITO <b>ZERO</b></div><div class="stats"><div class="stat"><small>Caixa</small><strong id="money"></strong></div><div class="stat"><small>Energia</small><strong id="energy"></strong></div><div class="stat"><small>Influência</small><strong id="rep"></strong></div></div></header>
+.maptools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 16px}.maptools .secondary{padding:7px 10px}.lot{cursor:pointer;pointer-events:all}.lot:hover,.lot:focus{stroke:#c4ffe9;stroke-width:3;fill:#6ee7c1;fill-opacity:.3;outline:none}#property{margin-bottom:18px}.hero svg{touch-action:manipulation}:root{--ink:#101210;--panel:#20221e;--edge:#49483b;--paper:#e0d6be;--dim:#aaa38f;--amber:#d2a455;--rust:#a34c39;--green:#859b78}
+body{background-color:var(--ink);background-image:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff03 3px 4px),radial-gradient(ellipse at 50% 0,#34352b 0,transparent 58%);color:var(--paper)}
+header{background:#191b17;border-bottom:3px solid #62563b;box-shadow:0 4px 16px #0007;padding:14px 5%}
+.brand{font-family:Georgia,serif;letter-spacing:1px;display:flex;align-items:center;gap:10px;color:var(--paper)}
+.brand:before{content:"DZ";display:grid;place-items:center;width:42px;height:42px;border:2px solid #8d7850;color:var(--amber);background:#25261e;font:bold 18px Georgia,serif;transform:rotate(-4deg)}
+.brand b,.eyebrow{color:var(--amber)}.stat small,.muted,.card p,.foot,.log{color:var(--dim)}
+.stat strong{font-family:Georgia,serif;color:#eee1c5}.stats{gap:20px}.stat{border-left:1px solid #454437;padding-left:12px}
+h1,h2,h3{font-family:Georgia,serif}h1{letter-spacing:-1px;text-shadow:2px 2px #0009}
+.eyebrow{letter-spacing:2.5px}.hero{border-radius:3px;border:1px solid #625944;background:#171c1c;box-shadow:0 8px 22px #0007}
+.hero:after{content:"";position:absolute;inset:0 0 43px;pointer-events:none;box-shadow:inset 0 0 45px #0c0d0b80}
+.caption{background:#22241e;color:var(--paper);border-top:1px solid #514b38;font:12px Georgia,serif;letter-spacing:1px;text-transform:uppercase}
+.panel{border-radius:3px;background-color:var(--panel);background-image:repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 5px);border:1px solid var(--edge);box-shadow:inset 0 1px #ffffff09,0 4px 12px #0004}
+.tabs button,.secondary{border-radius:3px;background:#292b24;border:1px solid #555140;color:var(--paper)}
+.tabs .active,.primary{background:var(--amber);color:#20190e;border:1px solid #d6b16f;border-radius:3px;box-shadow:inset 0 1px #ffffff28;font-weight:750}
+.track{background:#111410;border:1px solid #444435;border-radius:2px}.fill{background:var(--green);border-radius:0}
+.card,.log{border-color:#414033}#notice{color:var(--amber)}button:focus-visible{outline-color:var(--amber)}
+.identity{display:flex;align-items:center;gap:9px;padding:4px 9px;background:#27271e;border:1px solid #675c43;border-radius:3px;color:var(--paper);text-align:left}
+.identity svg{width:38px;height:44px;display:block}.identity small{display:block;color:var(--amber);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+dialog{color:var(--paper);background:#22231d;border:1px solid #6b6048;border-radius:4px;padding:0;width:min(610px,calc(100% - 24px));max-height:90vh;box-shadow:0 18px 60px #000a}
+dialog::backdrop{background:#090b09c9;backdrop-filter:blur(3px)}
+.character-sheet{padding:22px;background-image:repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 5px)}
+.character-sheet h2{font-size:28px;margin:4px 0 12px}.sheet-grid{display:grid;grid-template-columns:180px 1fr;gap:18px}
+#portraitPreview{background:#111813;border:1px solid #6b6048;min-height:220px;display:grid;place-items:center}
+#portraitPreview svg{width:100%;height:auto;display:block}
+.character-sheet label,.field-title{display:block;color:var(--dim);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:10px 0 5px}
+.character-sheet input,.character-sheet select{width:100%;background:#151813;border:1px solid #5d5947;color:var(--paper);border-radius:3px;padding:10px;font:inherit}
+.swatches{display:flex;gap:7px;flex-wrap:wrap}.swatches button{width:32px;height:32px;border:2px solid #555140;border-radius:3px}.swatches button[aria-pressed=true]{border:2px solid #f6dfad;outline:1px solid var(--amber)}
+.sheet-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.sheet-actions button{padding:10px 16px}
+@media(max-width:600px){.sheet-grid{grid-template-columns:1fr}#portraitPreview{min-height:0}#portraitPreview svg{max-height:180px}.identity{width:100%}.stats{gap:8px}.stat{padding-left:7px}.character-sheet{padding:15px}.tabs{flex-wrap:wrap}}
+
+</style></head><body>
+<header><div class="brand">DISTRITO <b>ZERO</b></div><div class="stats"><div class="stat"><small>Caixa</small><strong id="money"></strong></div><div class="stat"><small>Energia</small><strong id="energy"></strong></div><div class="stat"><small>Influência</small><strong id="rep"></strong></div></div><button class="identity" id="identity" onclick="openCharacter()" aria-label="Editar personagem"><span id="miniPortrait"></span><span><small>Ficheiro pessoal</small><strong id="characterName">Criar personagem</strong></span></button>
+
+</header>
 <main><div class="eyebrow">RPG DE GESTÃO · PROTÓTIPO LOCAL</div><h1>Seu distrito</h1><div class="muted">Construa influência e expanda seus negócios na cidade.</div>
 <section class="hero" aria-label="Cidade isométrica"><svg id="city" viewBox="0 0 960 440" role="group" aria-label="Mapa interativo da rua noturna com prédios de tijolos, escadas externas e carros"></svg><div class="caption"><span>◈ Distrito Central · Noite</span><span id="buildcount"></span></div></section>
 <div class="maptools"><button class="secondary" onclick="changeZoom(.5)">Ampliar</button><button class="secondary" onclick="changeZoom(-.5)">Reduzir</button><button class="secondary" onclick="pan(-1,0)">←</button><button class="secondary" onclick="pan(1,0)">→</button><button class="secondary" onclick="pan(0,-1)">↑</button><button class="secondary" onclick="pan(0,1)">↓</button><button class="secondary" onclick="resetView()">Centralizar</button><span class="muted">Selecione um telhado para gerir o imóvel.</span></div>
@@ -11,6 +43,25 @@
 <div class="layout"><section><div class="panel"><div class="tabs" role="tablist"><button id="missionsTab" role="tab" onclick="switchTab('missions')">Missões</button><button id="empireTab" role="tab" onclick="switchTab('empire')">Império</button><button id="businessTab" role="tab" onclick="switchTab('business')">Negócios</button></div><div id="actions"></div><div id="notice" role="status" aria-live="polite"></div></div></section>
 <aside><div class="panel"><h2>Progressão</h2><div id="level"></div><div class="track"><div class="fill" id="progress"></div></div><div class="muted" id="income"></div><div class="track"><div class="fill" id="energybar"></div></div><div class="muted">Energia recupera 1 ponto por minuto.</div></div><div class="panel"><h2>Atividade recente</h2><div id="log" aria-live="polite"></div></div></aside></div>
 <div class="foot"><span>Salvamento automático neste navegador · Sem multiplayer</span><button class="secondary" onclick="resetGame()">Reiniciar progresso</button></div></main>
+<dialog id="characterDialog" aria-labelledby="sheetTitle">
+ <form id="characterForm" class="character-sheet">
+  <div class="eyebrow">ARQUIVO DO DISTRITO · FICHA 01</div>
+  <h2 id="sheetTitle">Criação de personagem</h2>
+  <div class="sheet-grid">
+   <div id="portraitPreview" aria-label="Prévia do retrato"></div>
+   <div>
+    <label for="characterInput">Nome ou apelido</label><input id="characterInput" maxlength="24" minlength="2" required autocomplete="off" placeholder="Ex. Marlow">
+    <div class="field-title" id="skinTitle">Tom de pele</div><div class="swatches" id="skinChoices" role="group" aria-labelledby="skinTitle"></div>
+    <label for="hairInput">Cabelo</label><select id="hairInput"><option value="cropped">Curto</option><option value="swept">Penteado</option><option value="long">Longo</option><option value="shaved">Raspado</option></select>
+    <label for="coatInput">Vestuário</label><select id="coatInput"><option value="charcoal">Casaco grafite</option><option value="olive">Casaco oliva</option><option value="brown">Couro marrom</option><option value="wine">Casaco vinho</option></select>
+    <label for="originInput">Origem</label><select id="originInput"><option value="street">Das ruas</option><option value="dock">Dos cais</option><option value="trade">Do comércio</option></select>
+    <p class="muted" id="originDescription"></p>
+   </div>
+  </div>
+  <div class="sheet-actions"><button type="button" class="secondary" id="cancelCharacter" onclick="cancelCharacter()">Cancelar</button><button type="submit" class="primary">Salvar ficha</button></div>
+ </form>
+</dialog>
+
 <script>
 const missions=[{name:'Entrega discreta',cost:8,pay:110,rep:12},{name:'Intermediação no cais',cost:18,pay:300,rep:28},{name:'Operação no centro',cost:32,pay:650,rep:55}];
 const businesses=[{name:'Bar clandestino',price:500,rate:2},{name:'Casa de eventos',price:1500,rate:6},{name:'Galeria privada',price:3500,rate:15}];
@@ -19,7 +70,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{document.g
 function accrue(){let now=Date.now(),minutes=Math.floor((now-s.tick)/60000);if(minutes>0){s.energy=Math.min(100,s.energy+minutes);s.money+=Math.min(minutes,480)*rate();s.tick+=minutes*60000;save()}else if(minutes<0){s.tick=now;save()}}
 function log(t){s.logs.unshift(t);s.logs=s.logs.slice(0,8)}function act(i){accrue();let m=missions[i];if(s.energy<m.cost)return;s.energy-=m.cost;s.money+=m.pay;s.rep+=m.rep;log(m.name+' · +'+cash(m.pay)+' · +'+m.rep+' influência');save();render();notice('Missão concluída. +'+cash(m.pay))}
 function notice(t){document.getElementById('notice').textContent=t}function switchTab(t){tab=t;notice('');render()}
-function resetGame(){if(confirm('Apagar todo o progresso local?')){s=fresh();s.lots={};selected=lots[0].id;resetView();save();render();notice('Progresso reiniciado.')}}
+function resetGame(){if(confirm('Apagar todo o progresso local?')){s=fresh();s.lots={};selected=lots[0].id;resetView();save();render();notice('Progresso reiniciado.');openCharacter()}}
 function render(){const el=id=>document.getElementById(id);el('money').textContent=cash(s.money);el('energy').textContent=s.energy+'/100';el('rep').textContent=fmt(s.rep);el('level').textContent='Nível '+(1+Math.floor(s.rep/100))+' · '+s.rep%100+'/100';el('progress').style.width=s.rep%100+'%';el('energybar').style.width=s.energy+'%';el('income').textContent='Renda passiva · '+cash(rate())+'/min';el('log').innerHTML=s.logs.map(l=>'<div class="log">'+l+'</div>').join('');el('buildcount').textContent=s.owned.reduce((a,b)=>a+b,0)+' negócios próprios';el('missionsTab').className=tab==='missions'?'active':'';el('businessTab').className=tab==='business'?'active':'';el('missionsTab').setAttribute('aria-selected',tab==='missions');el('businessTab').setAttribute('aria-selected',tab==='business');el('empireTab').className=tab==='empire'?'active':'';el('empireTab').setAttribute('aria-selected',tab==='empire');
 el('actions').innerHTML=tab==='empire'?renderEmpire():tab==='missions'?missions.map((m,i)=>`<div class="card"><div><h3>${m.name}</h3><p>${m.cost} energia · ${cash(m.pay)} · +${m.rep} influência</p></div><button class="primary" onclick="act(${i})" ${s.energy<m.cost?'disabled':''}>Executar</button></div>`).join(''):businesses.map((b,i)=>`<div class="card"><div><h3>${b.name}</h3><p>${s.owned[i]}/4 próprios · ${cash(b.rate)}/min por unidade</p></div><button class="primary" onclick="selectBusiness(${i})" ${s.money<price(i)||s.owned[i]>=4?'disabled':''}>${s.owned[i]>=4?'Limite':'Escolher imóvel · '+cash(price(i))}</button></div>`).join('');drawCity();renderProperty()}
 function drawCity(){
@@ -183,5 +234,79 @@ function selectBusiness(i){
  document.getElementById('property').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 
-accrue();render();initMapControls();setInterval(()=>{let tick=s.tick;accrue();if(s.tick!==tick){let active=document.activeElement;let id=active.id,action=active.getAttribute('onclick');render();let next=id?document.getElementById(id):action?Array.from(document.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===action):null;if(next&&!next.disabled)next.focus()}},15000);
+const skinTones=[['Porcelana','#e4b99a'],['Clara','#c9916d'],['Média','#a66d4d'],['Escura','#80513c'],['Profunda','#583a30']];
+const coats={charcoal:'#414747',olive:'#555b40',brown:'#704b35',wine:'#633a39'};
+const origins={street:'Conhece os ritmos do bairro e seus moradores.',dock:'Cresceu entre armazéns e turnos no cais.',trade:'Aprendeu a negociar nas lojas do distrito.'};
+const defaultCharacter=()=>({name:'',skin:2,hair:'cropped',coat:'charcoal',origin:'street'});
+let draftCharacter=defaultCharacter();
+function portrait(c,prefix){
+ let skin=skinTones[c.skin]?.[1]||skinTones[2][1],coat=coats[c.coat]||coats.charcoal;
+ let hair={
+  cropped:'M55 85 Q47 49 69 35 Q93 20 124 40 Q139 51 135 87 L125 69 Q101 55 75 67 L62 91Z',
+  swept:'M53 87 Q44 50 66 34 Q91 20 119 36 Q143 46 136 85 L125 65 Q105 61 94 48 Q81 66 62 73 L62 91Z',
+  long:'M50 91 Q43 51 62 34 Q89 19 120 35 Q144 50 139 94 L145 146 L123 150 L122 76 Q93 49 65 76 L65 150 L45 141Z',
+  shaved:'M55 77 Q52 40 82 33 Q117 24 133 52 L136 76 Q118 52 94 51 Q71 52 55 77Z'
+ }[c.hair]||'';
+ let id='hatch'+prefix;
+ return '<svg viewBox="0 0 190 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retrato ilustrado">'+
+ '<defs><pattern id="'+id+'" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#171812" stroke-width="1.3"/></pattern></defs>'+
+ '<rect width="190" height="230" fill="#353a31"/><path d="M0 40H190M0 75H190M0 110H190M0 145H190M0 180H190M25 0V230M60 0V230M95 0V230M130 0V230M165 0V230" stroke="#58604b" opacity=".45"/>'+
+ '<path d="M13 230L20 181 Q26 161 68 151 L78 131 L112 131 L123 151 Q163 161 171 181 L180 230Z" fill="'+coat+'" stroke="#171a15" stroke-width="3"/>'+
+ '<path d="M75 119L72 151 L95 172 L118 150 L111 118Z" fill="'+skin+'" stroke="#38291f" stroke-width="2"/>'+
+ '<path d="M74 144L94 168 L116 143 L125 162 L111 220 H77 L63 162Z" fill="#aaa38b"/>'+
+ '<path d="M68 147L91 170 L75 188 L56 159Z M120 147L98 171 L116 191 L137 160Z" fill="'+coat+'" stroke="#26251e" stroke-width="2"/>'+
+ '<path d="M54 77 Q44 70 48 89 Q50 100 60 101 M132 77 Q143 71 140 90 Q138 100 129 101" fill="'+skin+'" stroke="#392c22" stroke-width="2"/>'+
+ '<path d="M58 65 Q60 41 94 39 Q128 41 132 67 L130 103 Q126 123 112 136 L96 141 L79 134 Q64 121 60 103Z" fill="'+skin+'" stroke="#34271e" stroke-width="2.5"/>'+
+ '<path d="M105 54 Q129 58 132 75 L129 104 L116 125 L101 137 L91 133 L104 119 L110 97Z" fill="#563b2d" opacity=".48"/>'+
+ '<path d="'+hair+'" fill="#25251f" stroke="#171915" stroke-width="2"/>'+
+ '<path d="M65 80L83 77 L89 81 M102 81L109 77 L124 80" fill="none" stroke="#39291e" stroke-width="3"/>'+
+ '<path d="M69 86L82 85 M107 85L119 86" stroke="#211e19" stroke-width="2.5"/>'+
+ '<path d="M94 84L89 104 L98 106 M82 117 Q96 112 109 117 M87 122L103 123" fill="none" stroke="#654434" stroke-width="2"/>'+
+ '<path d="M105 90L128 85 L125 105 L113 126 L99 135 L110 113Z M20 184L54 166 L70 189 L76 230 H16Z M137 164L164 177 L179 230 H126Z" fill="url(#'+id+')" opacity=".5"/>'+
+ '<path d="M8 8H34 M8 8V31 M182 8H156 M182 8V31 M8 222H34 M182 222H156" stroke="#c0a46a" stroke-width="2" fill="none"/>'+
+ '<rect x="1" y="1" width="188" height="228" fill="none" stroke="#8e805b" stroke-width="2"/></svg>';
+}
+function renderCharacter(){
+ let c=s.character;
+ document.getElementById('characterName').textContent=c?c.name:'Criar personagem';
+ document.getElementById('miniPortrait').innerHTML=c?portrait(c,'mini'):'';
+}
+function updatePreview(){
+ draftCharacter.hair=document.getElementById('hairInput').value;
+ draftCharacter.coat=document.getElementById('coatInput').value;
+ draftCharacter.origin=document.getElementById('originInput').value;
+ document.getElementById('portraitPreview').innerHTML=portrait(draftCharacter,'preview');
+ document.getElementById('originDescription').textContent=origins[draftCharacter.origin];
+ document.querySelectorAll('#skinChoices button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===draftCharacter.skin)));
+}
+function openCharacter(){
+ draftCharacter={...defaultCharacter(),...s.character};
+ document.getElementById('characterInput').value=draftCharacter.name;
+ document.getElementById('hairInput').value=draftCharacter.hair;
+ document.getElementById('coatInput').value=draftCharacter.coat;
+ document.getElementById('originInput').value=draftCharacter.origin;
+ document.getElementById('cancelCharacter').hidden=!s.character;
+ updatePreview();document.getElementById('characterDialog').showModal();
+ document.getElementById('characterInput').focus();
+}
+function cancelCharacter(){if(s.character)document.getElementById('characterDialog').close()}
+function initCharacter(){
+ let choices=document.getElementById('skinChoices');
+ skinTones.forEach(([name,color],i)=>{
+  let b=document.createElement('button');b.type='button';b.style.backgroundColor=color;b.title=name;b.setAttribute('aria-label',name);
+  b.addEventListener('click',()=>{draftCharacter.skin=i;updatePreview()});choices.appendChild(b);
+ });
+ ['hairInput','coatInput','originInput'].forEach(id=>document.getElementById(id).addEventListener('change',updatePreview));
+ document.getElementById('characterDialog').addEventListener('cancel',e=>{if(!s.character)e.preventDefault()});
+ document.getElementById('characterForm').addEventListener('submit',e=>{
+  e.preventDefault();let input=document.getElementById('characterInput'),name=input.value.trim();
+  if(name.length<2){input.setCustomValidity('Informe pelo menos dois caracteres.');input.reportValidity();return}
+  s.character={...draftCharacter,name};save();renderCharacter();document.getElementById('characterDialog').close();notice('Ficha salva.');
+ });
+ document.getElementById('characterInput').addEventListener('input',e=>e.target.setCustomValidity(''));
+ renderCharacter();if(!s.character)openCharacter();
+}
+
+
+accrue();render();initMapControls();initCharacter();setInterval(()=>{let tick=s.tick;accrue();if(s.tick!==tick){let active=document.activeElement;let id=active.id,action=active.getAttribute('onclick');render();let next=id?document.getElementById(id):action?Array.from(document.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===action):null;if(next&&!next.disabled)next.focus()}},15000);
 </script></body></html>
