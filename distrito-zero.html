@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Distrito Zero</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121619;color:#e8edf5;font:15px system-ui,sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:not-allowed}header{border-bottom:1px solid #303947;background:#1b2227;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;letter-spacing:2px;font-size:22px}.brand b{color:#6ee7c1}.stats{display:flex;gap:22px;flex-wrap:wrap}.stat small,.muted{color:#9baabd}.stat strong{display:block;font-size:19px}main{max-width:1280px;margin:auto;padding:24px 5% 40px}h1{font-size:clamp(28px,4vw,46px);margin:4px 0 8px;letter-spacing:-1.5px}h2{font-size:20px;margin:0 0 14px}.eyebrow{color:#6ee7c1;font-size:11px;font-weight:750;letter-spacing:2px}.hero{background:#202a31;border:1px solid #344657;border-radius:18px;overflow:hidden;position:relative;margin:20px 0}.hero svg{display:block;width:100%;height:clamp(210px,32vw,390px)}.caption{padding:12px 18px;display:flex;justify-content:space-between;gap:10px;background:#1a2533;color:#b9c8d9}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:18px}.panel{background:#1c2226;border:1px solid #303b4a;border-radius:15px;padding:18px;margin-bottom:16px}.tabs{display:flex;gap:7px;margin-bottom:16px}.tabs button,.secondary{border:1px solid #39485a;background:#202c3b;border-radius:9px;padding:9px 14px}.tabs .active{background:#6ee7c1;color:#10251f;border-color:#6ee7c1;font-weight:700}.card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid #303b4a}.card h3{margin:0 0 5px;font-size:16px}.card p{margin:0;color:#a9b7c8;font-size:13px;line-height:1.5}.primary{border:0;background:#6ee7c1;color:#10251f;border-radius:9px;padding:10px 15px;font-weight:750;white-space:nowrap}.track{height:8px;background:#303b4a;border-radius:9px;overflow:hidden;margin:9px 0 15px}.fill{height:100%;background:#6ee7c1;border-radius:9px}.log{padding:9px 0;border-top:1px solid #303b4a;font-size:13px;color:#c4d0de;line-height:1.5}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#91a0b2;font-size:12px}#notice{min-height:20px;color:#6ee7c1;font-size:13px;margin:8px 0}button:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:720px){.layout{grid-template-columns:1fr}.stats{gap:14px}.card{align-items:flex-start}.caption{font-size:12px}main{padding-top:16px}}
+.maptools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 16px}.maptools .secondary{padding:7px 10px}.lot{cursor:pointer;pointer-events:all}.lot:hover,.lot:focus{stroke:#c4ffe9;stroke-width:3;fill:#6ee7c1;fill-opacity:.3;outline:none}#property{margin-bottom:18px}.hero svg{touch-action:manipulation}</style></head><body>
+<header><div class="brand">DISTRITO <b>ZERO</b></div><div class="stats"><div class="stat"><small>Caixa</small><strong id="money"></strong></div><div class="stat"><small>Energia</small><strong id="energy"></strong></div><div class="stat"><small>Influência</small><strong id="rep"></strong></div></div></header>
+<main><div class="eyebrow">RPG DE GESTÃO · PROTÓTIPO LOCAL</div><h1>Seu distrito</h1><div class="muted">Construa influência e expanda seus negócios na cidade.</div>
+<section class="hero" aria-label="Cidade isométrica"><svg id="city" viewBox="0 0 960 440" role="group" aria-label="Mapa interativo da rua noturna com prédios de tijolos, escadas externas e carros"></svg><div class="caption"><span>◈ Distrito Central · Noite</span><span id="buildcount"></span></div></section>
+<div class="maptools"><button class="secondary" onclick="changeZoom(.5)">Ampliar</button><button class="secondary" onclick="changeZoom(-.5)">Reduzir</button><button class="secondary" onclick="pan(-1,0)">←</button><button class="secondary" onclick="pan(1,0)">→</button><button class="secondary" onclick="pan(0,-1)">↑</button><button class="secondary" onclick="pan(0,1)">↓</button><button class="secondary" onclick="resetView()">Centralizar</button><span class="muted">Selecione um telhado para gerir o imóvel.</span></div>
+<section class="panel" id="property"></section>
+<div class="layout"><section><div class="panel"><div class="tabs" role="tablist"><button id="missionsTab" role="tab" onclick="switchTab('missions')">Missões</button><button id="empireTab" role="tab" onclick="switchTab('empire')">Império</button><button id="businessTab" role="tab" onclick="switchTab('business')">Negócios</button></div><div id="actions"></div><div id="notice" role="status" aria-live="polite"></div></div></section>
+<aside><div class="panel"><h2>Progressão</h2><div id="level"></div><div class="track"><div class="fill" id="progress"></div></div><div class="muted" id="income"></div><div class="track"><div class="fill" id="energybar"></div></div><div class="muted">Energia recupera 1 ponto por minuto.</div></div><div class="panel"><h2>Atividade recente</h2><div id="log" aria-live="polite"></div></div></aside></div>
+<div class="foot"><span>Salvamento automático neste navegador · Sem multiplayer</span><button class="secondary" onclick="resetGame()">Reiniciar progresso</button></div></main>
+<script>
+const missions=[{name:'Entrega discreta',cost:8,pay:110,rep:12},{name:'Intermediação no cais',cost:18,pay:300,rep:28},{name:'Operação no centro',cost:32,pay:650,rep:55}];
+const businesses=[{name:'Bar clandestino',price:500,rate:2},{name:'Casa de eventos',price:1500,rate:6},{name:'Galeria privada',price:3500,rate:15}];
+const key='distrito-zero-v1',fresh=()=>({money:600,energy:100,rep:0,owned:[0,0,0],tick:Date.now(),logs:['Distrito iniciado.']});let s;try{s=JSON.parse(localStorage.getItem(key))||fresh()}catch{ s=fresh() }let tab='missions';const fmt=n=>Math.floor(n).toLocaleString('pt-BR');const cash=n=>'₡ '+fmt(n);const rate=()=>s.owned.reduce((a,n,i)=>a+n*businesses[i].rate,0);const price=i=>Math.ceil(businesses[i].price*Math.pow(1.3,s.owned[i]));
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{document.getElementById('notice').textContent='Não foi possível salvar neste navegador.'}}
+function accrue(){let now=Date.now(),minutes=Math.floor((now-s.tick)/60000);if(minutes>0){s.energy=Math.min(100,s.energy+minutes);s.money+=Math.min(minutes,480)*rate();s.tick+=minutes*60000;save()}else if(minutes<0){s.tick=now;save()}}
+function log(t){s.logs.unshift(t);s.logs=s.logs.slice(0,8)}function act(i){accrue();let m=missions[i];if(s.energy<m.cost)return;s.energy-=m.cost;s.money+=m.pay;s.rep+=m.rep;log(m.name+' · +'+cash(m.pay)+' · +'+m.rep+' influência');save();render();notice('Missão concluída. +'+cash(m.pay))}
+function notice(t){document.getElementById('notice').textContent=t}function switchTab(t){tab=t;notice('');render()}
+function resetGame(){if(confirm('Apagar todo o progresso local?')){s=fresh();s.lots={};selected=lots[0].id;resetView();save();render();notice('Progresso reiniciado.')}}
+function render(){const el=id=>document.getElementById(id);el('money').textContent=cash(s.money);el('energy').textContent=s.energy+'/100';el('rep').textContent=fmt(s.rep);el('level').textContent='Nível '+(1+Math.floor(s.rep/100))+' · '+s.rep%100+'/100';el('progress').style.width=s.rep%100+'%';el('energybar').style.width=s.energy+'%';el('income').textContent='Renda passiva · '+cash(rate())+'/min';el('log').innerHTML=s.logs.map(l=>'<div class="log">'+l+'</div>').join('');el('buildcount').textContent=s.owned.reduce((a,b)=>a+b,0)+' negócios próprios';el('missionsTab').className=tab==='missions'?'active':'';el('businessTab').className=tab==='business'?'active':'';el('missionsTab').setAttribute('aria-selected',tab==='missions');el('businessTab').setAttribute('aria-selected',tab==='business');el('empireTab').className=tab==='empire'?'active':'';el('empireTab').setAttribute('aria-selected',tab==='empire');
+el('actions').innerHTML=tab==='empire'?renderEmpire():tab==='missions'?missions.map((m,i)=>`<div class="card"><div><h3>${m.name}</h3><p>${m.cost} energia · ${cash(m.pay)} · +${m.rep} influência</p></div><button class="primary" onclick="act(${i})" ${s.energy<m.cost?'disabled':''}>Executar</button></div>`).join(''):businesses.map((b,i)=>`<div class="card"><div><h3>${b.name}</h3><p>${s.owned[i]}/4 próprios · ${cash(b.rate)}/min por unidade</p></div><button class="primary" onclick="selectBusiness(${i})" ${s.money<price(i)||s.owned[i]>=4?'disabled':''}>${s.owned[i]>=4?'Limite':'Escolher imóvel · '+cash(price(i))}</button></div>`).join('');drawCity();renderProperty()}
+function drawCity(){
+ const svg=document.getElementById('city');
+ const a=['<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111a23"/><stop offset="1" stop-color="#39434a"/></linearGradient><radialGradient id="lamp"><stop stop-color="#f7c67b" stop-opacity=".46"/><stop offset="1" stop-color="#f7c67b" stop-opacity="0"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter></defs><rect width="960" height="440" fill="url(#sky)"/>'];
+ const P=(x,y,z=0)=>[365+(x-y)*57,70+(x+y)*26-z];
+ const poly=(pts,c,extra='')=>'<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+c+'" '+extra+'/>';
+ const line=(p,q,c,w=1)=>'<path d="M'+p.join(' ')+' L'+q.join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
+ const rect=(x,y,w,d,z,c)=>poly([P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z)],c);
+ const front=(x,y,z,w,h,c)=>poly([P(x,y,z),P(x+w,y,z),P(x+w,y,z+h),P(x,y,z+h)],c);
+ const side=(x,y,z,d,h,c)=>poly([P(x,y,z),P(x,y+d,z),P(x,y+d,z+h),P(x,y,z+h)],c);
+ let seed=82;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ // Asphalt, pavement and worn road markings.
+ for(let x=0;x<10;x++)for(let y=0;y<7;y++){
+  let road=y===3||y===4||x===5;
+  a.push(rect(x,y,1,1,0,road?['#292e32','#303438','#272d32'][Math.floor(rand()*3)]:['#51514e','#484a49','#55534e'][Math.floor(rand()*3)]));
+  if(!road){a.push(line(P(x,y),P(x+1,y),'#373a39'),line(P(x,y),P(x,y+1),'#373a39'))}
+  for(let k=0;k<5;k++){let xx=x+rand()*.85,yy=y+rand()*.85;a.push(rect(xx,yy,.025+rand()*.07,.012+rand()*.04,.3,road?'#3d4143':'#62605a'))}
+ }
+ for(let x=0;x<10;x++){
+  if(x!==5){a.push(rect(x+.12,3.96,.55,.035,.8,'#978451'));a.push(line(P(x,3),P(x+1,3),'#77736a',2),line(P(x,5),P(x+1,5),'#77736a',2))}
+ }
+ for(let k=0;k<7;k++)a.push(rect(5.04+k*.13,3.12,.07,.72,1,'#8c8c7f'));
+ for(let i=0;i<35;i++){let x=rand()*9.8,y=3+rand()*1.85;a.push(rect(x,y,.05+rand()*.22,.025+rand()*.09,1,'#41484a'))}
+ function building(x,y,id,type){
+  let h=64+((id*31)%73),w=.83,d=.82,xx=x+.08,yy=y+.08;
+  let colors=[['#61483e','#483a34'],['#55443b','#403630'],['#574d43','#393b37'],['#694b3d','#4a3730']];
+  let [f,s]=colors[id%4];if(type!==undefined){f=['#53615b','#5c4957','#685840'][type];}
+  a.push(front(xx,yy+d,0,w,h,f),side(xx+w,yy,0,d,h,s));
+  for(let z=5;z<h-3;z+=7){
+   a.push(line(P(xx,yy+d,z),P(xx+w,yy+d,z),'#3b332f',.75),line(P(xx+w,yy,z),P(xx+w,yy+d,z),'#302c29',.75));
+   for(let j=0;j<3;j++){let u=((z/7|0)%2)*.09+j*.27;
+    a.push(line(P(xx+u,yy+d,z),P(xx+u,yy+d,z-4),'#403632',.7))}
+  }
+  for(let z=28;z<h-9;z+=23){
+   for(let j=0;j<3;j++){
+    let u=xx+.09+j*.25,lit=rand()>.38;
+    a.push(front(u,yy+d+.003,z,.14,15,'#292b2a'),front(u+.018,yy+d+.006,z+2,.105,11,lit?['#b99358','#d1aa6c','#788785'][id%3]:'#354044'));
+    a.push(line(P(u,yy+d+.01,z+7),P(u+.14,yy+d+.01,z+7),'#45413a',1));
+    let v=yy+.09+j*.25;
+    a.push(side(xx+w+.003,v,z,.14,15,'#262b2b'),side(xx+w+.006,v+.018,z+2,.105,11,rand()>.65?'#a78a56':'#344043'));
+   }
+  }
+  a.push(front(xx,yy+d+.01,3,w,18,'#292d2b'),front(xx+.07,yy+d+.015,5,.26,12,'#826944'),front(xx+.42,yy+d+.015,3,.18,15,'#404a46'));
+  a.push(rect(xx-.025,yy-.025,w+.05,d+.05,h,'#333b3d'),rect(xx+.06,yy+.06,w-.12,d-.12,h+2,'#414746'));
+  a.push(rect(xx+.18,yy+.18,.22,.25,h+8,'#55504a'),front(xx+.18,yy+.43,h,.22,8,'#49443e'));
+  if(id%3===0){ // Exterior iron stairs
+   let fy=yy+d+.035;
+   for(let z=30;z<h-10;z+=23){
+    a.push(line(P(xx+.12,fy,z),P(xx+.7,fy,z),'#252b2c',2),line(P(xx+.12,fy,z+6),P(xx+.7,fy,z+6),'#252b2c',1));
+    a.push(line(P(xx+.15,fy,z),P(xx+.62,fy,z-17),'#282d2c',1.6));
+    for(let k=0;k<5;k++)a.push(line(P(xx+.15+k*.09,fy,z-k*3),P(xx+.25+k*.09,fy,z-k*3),'#303332',1));
+   }
+  }
+  if(id%4===0||type!==undefined){
+   let p=P(xx+.04,yy+d+.02,22),label=type===undefined?['DELI','HOTEL','24H'][id%3]:['BAR','EVENTS','GALLERY'][type];
+   a.push('<text x="'+p[0]+'" y="'+p[1]+'" fill="'+(id%2?'#73c7c1':'#e38470')+'" font-family="monospace" font-weight="bold" font-size="10" stroke="'+(id%2?'#326d68':'#803f35')+'" stroke-width="2.5" paint-order="stroke" transform="rotate(24.5 '+p.join(' ')+')">'+label+'</text>');
+  }
+ }
+ function lamp(x,y){
+  let p=P(x,y),top=P(x,y,40);
+  a.push('<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="34" ry="13" fill="url(#lamp)"/>',line(p,top,'#242b2b',2.5));
+  a.push('<circle cx="'+top[0]+'" cy="'+top[1]+'" r="4" fill="#e7bc76"/><circle cx="'+top[0]+'" cy="'+top[1]+'" r="12" fill="url(#lamp)"/>');
+ }
+ function car(x,y,c){
+  a.push(rect(x,y,1.02,.43,2,'#202627'),front(x,y+.43,3,1.02,8,c),side(x+1.02,y,3,.43,8,'#30383a'),rect(x,y,1.02,.43,11,c));
+  a.push(front(x+.24,y+.39,11,.51,8,'#3e4a4d'),rect(x+.24,y+.03,.51,.36,19,'#566166'));
+  for(let u of [.17,.79]){let p=P(x+u,y+.44,3);a.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#1d2223"/>')}
+  a.push(line(P(x+1.03,y+.07,7),P(x+1.03,y+.18,7),'#e5c98b',2));
+ }
+ let objects=[];
+ for(let x=0;x<10;x++)for(let y of [0,1,2,5,6]){
+  if(x===5)continue;
+  if((x===2||x===8)&&y===1){
+   objects.push({depth:x+y,draw:()=>{
+    let u=x+.13,v=y+.18;
+    a.push(front(u,v+.48,0,.55,12,'#394b43'),side(u+.55,v,0,.48,12,'#303b35'),rect(u,v,.55,.48,12,'#46554b'));
+    for(let k=0;k<3;k++){let p=P(x+.2+k*.22,y+.83,4);a.push('<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="5" ry="4" fill="#24282a"/>')}
+   }});continue;
+  }
+  let id=x*7+y,type=s.lots[id]?.type;
+  objects.push({depth:x+y,draw:()=>building(x,y,id,type)});
+ }
+ for(let x=0;x<10;x+=2)objects.push({depth:x+3.03,draw:()=>lamp(x+.8,3.02)});
+ for(let x=1;x<10;x+=3)objects.push({depth:x+4.95,draw:()=>lamp(x+.3,4.94)});
+ for(let [x,y,c] of [[.5,3.2,'#b59a48'],[3.4,4.3,'#505c61'],[6.4,3.25,'#59504b'],[8.2,4.3,'#a88c40']])objects.push({depth:x+y,draw:()=>car(x,y,c)});
+ objects.sort((p,q)=>p.depth-q.depth).forEach(o=>o.draw());
+ // Overhead utility cables and a few wet highlights.
+ for(let x of [1.5,5.5,8.5]){
+  let p=P(x,2.9,46),q=P(x,5.1,46);
+  a.push('<path d="M'+p.join(' ')+' Q'+((p[0]+q[0])/2)+' '+((p[1]+q[1])/2+12)+' '+q.join(' ')+'" stroke="#202628" stroke-width="1.2" fill="none"/>');
+ }
+ a.push('<rect width="960" height="440" filter="url(#grain)" opacity=".075" pointer-events="none"/>');
+ for(let lot of lots){
+  let x=lot.x+.08,y=lot.y+.08,h=64+((lot.id*31)%73),w=.83,d=.82;
+  let pts=[P(x,y,h+3),P(x+w,y,h+3),P(x+w,y+d,h+3),P(x,y+d,h+3)];
+  let chosen=lot.id===selected,own=!!s.lots[lot.id],label=lotCode(lot.id)+(own?' · '+businesses[s.lots[lot.id].type].name:' · Disponível');
+  a.push('<polygon class="lot '+(chosen?'chosen':'')+'" data-lot="'+lot.id+'" tabindex="0" role="button" aria-label="'+label+'" points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+(chosen?'#6ee7c1':own?'#66c9ab':'transparent')+'" fill-opacity="'+(chosen?'.38':own?'.16':'1')+'" stroke="'+(chosen?'#9fffe3':own?'#6ee7c1':'transparent')+'" stroke-width="2"/>');
+ }
+ svg.innerHTML=a.join('');
+}
+
+const lots=[];
+for(let x=0;x<10;x++)for(let y of [0,1,2,5,6]){
+ if(x===5||((x===2||x===8)&&y===1))continue;
+ lots.push({id:x*7+y,x,y});
+}
+if(!s.lots){
+ s.lots={};
+ let slot=0;
+ s.owned.forEach((n,type)=>{for(let j=0;j<n;j++){
+  if(lots[slot])s.lots[lots[slot++].id]={type,paid:Math.ceil(businesses[type].price*Math.pow(1.3,j))};
+ }});
+ save();
+}
+let selected=lots[0].id,zoom=1,center=[480,220];
+function chooseLot(id){selected=id;render();notice('Imóvel '+lotCode(id)+' selecionado.')}
+function lotCode(id){return 'DC-'+String(id+1).padStart(2,'0')}
+function updateViewport(){
+ let w=960/zoom,h=440/zoom;
+ center[0]=Math.max(w/2,Math.min(960-w/2,center[0]));
+ center[1]=Math.max(h/2,Math.min(440-h/2,center[1]));
+ document.getElementById('city').setAttribute('viewBox',[center[0]-w/2,center[1]-h/2,w,h].join(' '));
+}
+function changeZoom(d){zoom=Math.max(1,Math.min(3,zoom+d));updateViewport()}
+function pan(dx,dy){center[0]+=dx*120/zoom;center[1]+=dy*65/zoom;updateViewport()}
+function resetView(){zoom=1;center=[480,220];updateViewport()}
+function buy(i,id=selected){
+ accrue();let p=price(i);
+ if(!lots.some(l=>l.id===id)||s.lots[id]||s.money<p||s.owned[i]>=4)return;
+ s.money-=p;s.owned[i]++;s.lots[id]={type:i,paid:p};
+ log('Compra de '+businesses[i].name+' · '+lotCode(id));save();render();notice('Imóvel adquirido.');
+}
+function sell(id){
+ let item=s.lots[id];if(!item)return;
+ if(!confirm('Vender '+lotCode(id)+' por '+cash(Math.floor(item.paid*.7))+'?'))return;
+ accrue();s.money+=Math.floor(item.paid*.7);s.owned[item.type]--;delete s.lots[id];
+ log('Venda de '+lotCode(id));save();render();notice('Imóvel vendido.');
+}
+function renderProperty(){
+ let el=document.getElementById('property'),item=s.lots[selected];
+ el.innerHTML='<h2>Imóvel '+lotCode(selected)+'</h2>'+
+ (item?'<div class="card"><div><h3>'+businesses[item.type].name+'</h3><p>'+cash(businesses[item.type].rate)+'/min · Próprio</p></div><button class="secondary" onclick="sell('+selected+')">Vender · '+cash(Math.floor(item.paid*.7))+'</button></div>':
+ '<p class="muted">Disponível. Escolha um negócio para instalar.</p>'+
+ businesses.map((b,i)=>'<div class="card"><div><h3>'+b.name+'</h3><p>'+cash(b.rate)+'/min · '+s.owned[i]+'/4 próprios</p></div><button class="primary" onclick="buy('+i+')" '+(s.money<price(i)||s.owned[i]>=4?'disabled':'')+'>'+cash(price(i))+'</button></div>').join(''));
+}
+function renderEmpire(){
+ let items=Object.entries(s.lots);
+ return '<h2>Seu império</h2><p class="muted">'+items.length+' imóveis · '+cash(rate())+'/min</p>'+
+ (items.length?items.map(([id,item])=>'<div class="card"><div><h3>'+businesses[item.type].name+'</h3><p>'+lotCode(+id)+' · '+cash(businesses[item.type].rate)+'/min</p></div><button class="secondary" onclick="chooseLot('+id+')">Ver no mapa</button></div>').join(''):'<p>Selecione um imóvel no mapa para começar.</p>');
+}
+function initMapControls(){
+ const svg=document.getElementById('city');
+ svg.addEventListener('click',e=>{let hit=e.target.closest('[data-lot]');if(hit)chooseLot(+hit.dataset.lot)});
+ svg.addEventListener('keydown',e=>{let hit=e.target.closest('[data-lot]');if(hit&&(e.key==='Enter'||e.key===' ')){e.preventDefault();chooseLot(+hit.dataset.lot);let next=svg.querySelector('[data-lot="'+selected+'"]');if(next)next.focus()}});
+}
+
+function selectBusiness(i){
+ let free=lots.find(l=>!s.lots[l.id]);if(!free){notice('Nenhum imóvel disponível.');return}
+ chooseLot(free.id);notice('Escolha Comprar em '+businesses[i].name+' no painel do imóvel.');
+ document.getElementById('property').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+accrue();render();initMapControls();setInterval(()=>{let tick=s.tick;accrue();if(s.tick!==tick){let active=document.activeElement;let id=active.id,action=active.getAttribute('onclick');render();let next=id?document.getElementById(id):action?Array.from(document.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===action):null;if(next&&!next.disabled)next.focus()}},15000);
+</script></body></html>
